@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Account & Affairs Support</title>
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+emailjs.init("xzzYtEaJnMg6Z0ddQ");
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#f9f9f9,#d9e4f5);
+  margin:0;
+  padding:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container {
+  background: #fff;
+  border-radius: 25px;
+  padding: 50px 40px;
+  max-width: 520px;
+  width: 95%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(-30px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+h2 {
+  text-align:center;
+  color:#4a90e2;
+  margin-bottom:35px;
+  font-size:2em;
+  letter-spacing:1px;
+  position:relative;
+}
+h2::after {
+  content:"";
+  width:70px;
+  height:3px;
+  background:#4a90e2;
+  display:block;
+  margin:10px auto 0;
+  border-radius:2px;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+input, textarea, select {
+  width:100%;
+  padding:16px 18px;
+  border-radius:12px;
+  border:1px solid #ccc;
+  font-size:1em;
+  transition:0.3s;
+  background:transparent;
+}
+input:focus, textarea:focus, select:focus {
+  border-color:#4a90e2;
+  box-shadow:0 0 12px rgba(74,144,226,0.3);
+  outline:none;
+}
+label {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  font-size: 1em;
+  color: #999;
+  pointer-events: none;
+  transition: 0.3s;
+  background:white;
+  padding:0 5px;
+}
+input:focus + label,
+input:not(:placeholder-shown) + label,
+textarea:focus + label,
+textarea:not(:placeholder-shown) + label,
+select:focus + label,
+select:not([value=""]) + label {
+  top: -10px;
+  left: 12px;
+  font-size: 0.85em;
+  color: #4a90e2;
+}
+
+button {
+  background: linear-gradient(90deg,#4a90e2,#50e3c2);
+  color:white;
+  border:none;
+  font-weight:bold;
+  cursor:pointer;
+  border-radius:12px;
+  padding:16px;
+  font-size:1em;
+  width:100%;
+  transition:0.4s;
+}
+button:hover {
+  background: linear-gradient(90deg,#357abd,#2cc6a1);
+  box-shadow:0 8px 22px rgba(0,0,0,0.2);
+}
+
+.msg {
+  text-align:center;
+  font-weight:bold;
+  margin-top:20px;
+  padding:12px;
+  border-radius:10px;
+  display:none;
+}
+.success { background:#d4edda; color:#155724; }
+.error { background:#f8d7da; color:#721c24; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Roblox Account & Affairs Support</h2>
+<form id="supportForm">
+<div class="form-group">
+<input type="text" name="roblox_username" placeholder=" " required>
+<label>Roblox Username</label>
+</div>
+<div class="form-group">
+<input type="email" name="user_email" placeholder=" " required>
+<label>Your Email</label>
+</div>
+<div class="form-group">
+<select name="issue_type" required>
+<option value="">Select Help Category</option>
+<option value="Account Hacked or Can't Log in">Account Hacked or Can't Log in</option>
+<option value="Billing & Payments">Billing & Payments</option>
+<option value="Bug Report">Bug Report</option>
+<option value="Age-Based Settings and Accounts with Parental Privileges">Age-Based Settings and Accounts with Parental Privileges</option>
+<option value="Developer Exchange Program (DevEx)">Developer Exchange Program (DevEx)</option>
+<option value="DMCA">DMCA</option>
+</select>
+<label>Help Category</label>
+</div>
+<div class="form-group">
+<textarea name="message" rows="5" placeholder=" " required></textarea>
+<label>Describe Your Issue</label>
+</div>
+<button type="submit">Send Ticket</button>
+<p class="msg" id="msg"></p>
+</form>
+</div>
+<script>
+document.getElementById('supportForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var msg = document.getElementById('msg');
+  emailjs.sendForm('service_49g7fp5','template_s3e4ym3',this)
+  .then(function(){
+    msg.innerText = "✅ Your ticket has been sent to staff!";
+    msg.className = "msg success";
+    msg.style.display = "block";
+    e.target.reset();
+    setTimeout(()=>{msg.style.display="none"},4000);
+  }, function(error){
+    msg.innerText = "❌ Failed to send ticket. Try again.";
+    msg.className = "msg error";
+    msg.style.display = "block";
+    console.error(error);
+    setTimeout(()=>{msg.style.display="none"},4000);
+  });
+});
+</script>
+</body>
+</html>
